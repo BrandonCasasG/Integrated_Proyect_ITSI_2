@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Solicita tu cotización</h1>
+<form method="post" action="{{ url_for('cotizacion') }}" class="form">
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="telefono">Teléfono</label>
+    <input type="tel" id="telefono" name="telefono" required>
+
+    <label for="servicio">Servicio</label>
+    <select id="servicio" name="servicio">
+        <option>Canceles de baño</option>
+        <option>Ventanas</option>
+        <option>Puertas</option>
+        <option>Otro</option>
+    </select>
+
+    <label for="detalles">Detalles / medidas aproximadas</label>
+    <textarea id="detalles" name="detalles" rows="5"></textarea>
+
+    <button type="submit" class="btn">Enviar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ title }}{% endblock %} | Cancelería El Alacrán</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a class="brand" href="{{ url_for('inicio') }}">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logotipo Cancelería El Alacrán" class="logo">
+                <span>Cancelería El Alacrán</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+                <li><a href="{{ url_for('servicios') }}">Servicios</a></li>
+                <li><a href="{{ url_for('cotizacion') }}">Cotización</a></li>
+                <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Cobertura de servicio en Durango, Durango y alrededores.</p>
+        <p><a href="{{ url_for('privacidad') }}">Aviso de privacidad</a></p>
+        <p>&copy; Cancelería El Alacrán</p>
+    </footer>
+
+    <div id="cookie-banner" class="cookie-banner" hidden>
+        <p>Usamos cookies para mejorar tu experiencia. Consulta nuestro
+            <a href="{{ url_for('privacidad') }}">aviso de privacidad</a>.</p>
+        <div class="cookie-actions">
+            <button type="button" id="cookie-accept">Aceptar</button>
+            <button type="button" id="cookie-reject">Rechazar</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/cookies.js') }}"></script>
+</body>
+</html>
