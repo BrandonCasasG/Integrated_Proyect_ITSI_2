@@ -47,6 +47,7 @@ a { color: var(--purple-dark); }
 .card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(124,58,237,.25); }
 .card-img { aspect-ratio: 4 / 3; background: var(--gray); overflow: hidden; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #6b7190; background: repeating-linear-gradient(45deg, #eceef6, #eceef6 10px, #f6f7fb 10px, #f6f7fb 20px); font-size: .9rem; }
 .card-body { padding: 1rem 1.1rem 1.2rem; }
 .card-body h2, .card-body h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .card-body p { margin: 0; font-size: .95rem; color: #444; }

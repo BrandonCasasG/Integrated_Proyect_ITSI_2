@@ -2,7 +2,7 @@
 {% block content %}
 <section class="hero">
     <h1>Bienvenido a Cancelería El Alacrán</h1>
-    <p>Fabricamos e instalamos canceles, puertas y ventanas de aluminio y vidrio a la medida en Durango.</p>
+    <p>Fabricamos e instalamos ventanas, puertas, canceles de baño, barandales y fachadas de aluminio y vidrio a la medida en Durango.</p>
     <a class="btn" href="{{ url_for('cotizacion') }}">Cotizar ahora</a>
 </section>
 
@@ -20,25 +20,6 @@
         <h2>Visión</h2>
         <p>Ser el taller de cancelería de referencia en Durango por la calidad de nuestros acabados, la confianza de nuestros clientes y la mejora continua.</p>
     </article>
-</section>
-
-<section class="section">
-    <h2>Trabajos destacados</h2>
-    <div class="cards">
-        <article class="card">
-            <div class="card-img"><img src="{{ url_for('static', filename='img/cancel2.jpg') }}" alt="Cancel de baño" loading="lazy"></div>
-            <div class="card-body"><h3>Cancel de baño</h3><p>Cristal templado con herrajes resistentes a la humedad.</p></div>
-        </article>
-        <article class="card">
-            <div class="card-img"><img src="{{ url_for('static', filename='img/puertanegra.jpg') }}" alt="Puerta de aluminio negro" loading="lazy"></div>
-            <div class="card-body"><h3>Puerta de aluminio</h3><p>Perfil en acabado negro, ideal para interiores y exteriores.</p></div>
-        </article>
-        <article class="card">
-            <div class="card-img"><img src="{{ url_for('static', filename='img/ventanalg.jpg') }}" alt="Ventana de aluminio" loading="lazy"></div>
-            <div class="card-body"><h3>Ventana de aluminio</h3><p>Ventanería a la medida con buen sellado y ventilación.</p></div>
-        </article>
-    </div>
-    <p class="center"><a class="btn" href="{{ url_for('servicios') }}">Ver todos los servicios</a></p>
 </section>
 
 <section class="cta">
