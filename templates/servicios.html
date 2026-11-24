@@ -1,18 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Servicios</h1>
+<h1>Servicios y catálogo</h1>
+<p class="lead">Todo se fabrica a la medida. Estos son algunos de nuestros trabajos y productos.</p>
+
+{% set items = [
+    ('cancel1.jpg', 'Cancel de baño corredizo', 'Cristal templado con perfil de aluminio y rodamientos de deslizamiento suave.'),
+    ('cancel2.jpg', 'Cancel de baño fijo', 'Panel de cristal templado con herrajes de acero inoxidable y sellado antihumedad.'),
+    ('cancel3.jpg', 'Cancel de regadera', 'Cristal templado a la medida con perfiles resistentes a la corrosión.'),
+    ('puertablanca.jpg', 'Puerta de aluminio blanca', 'Perfil de aluminio en acabado blanco, para interiores y exteriores.'),
+    ('puertachica.jpg', 'Puerta de aluminio compacta', 'Puerta de medidas reducidas, ideal para baños, bodegas y accesos de servicio.'),
+    ('puertanegra.jpg', 'Puerta de aluminio negra', 'Acabado negro con perfil reforzado y cerradura de seguridad.'),
+    ('ventanaind.jpg', 'Ventana corrediza', 'Sistema de dos hojas con vidrio claro y burlete para mejor sellado.'),
+    ('ventanainv2.jpg', 'Ventana con vidrio fijo', 'Marco de aluminio con vidrio fijo y sección de ventilación.'),
+    ('ventanalg.jpg', 'Ventana de gran formato', 'Ventana de mayor área para más iluminación natural.'),
+    ('ventanas1.jpg', 'Ventanería residencial', 'Ventanas de aluminio y vidrio a la medida para casa habitación.'),
+    ('ventanas2.jpg', 'Ventanería comercial', 'Ventanas de aluminio para locales y oficinas, con instalación profesional.')
+] %}
+
 <div class="cards">
+    {% for img, titulo, desc in items %}
     <article class="card">
-        <h2>Canceles de baño</h2>
-        <p>Descripción del servicio.</p>
+        <div class="card-img"><img src="{{ url_for('static', filename='img/' ~ img) }}" alt="{{ titulo }}" loading="lazy"></div>
+        <div class="card-body">
+            <h2>{{ titulo }}</h2>
+            <p>{{ desc }}</p>
+        </div>
     </article>
-    <article class="card">
-        <h2>Ventanas</h2>
-        <p>Descripción del servicio.</p>
-    </article>
-    <article class="card">
-        <h2>Puertas</h2>
-        <p>Descripción del servicio.</p>
-    </article>
+    {% endfor %}
 </div>
+
+<p class="center"><a class="btn" href="{{ url_for('cotizacion') }}">Cotizar mi proyecto</a></p>
 {% endblock %}

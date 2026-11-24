@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -18,9 +18,10 @@ def cotizacion():
     return render_template("cotizacion.html", title="Cotización")
 
 
-@app.route("/contacto")
+@app.route("/contacto", methods=["GET", "POST"])
 def contacto():
-    return render_template("contacto.html", title="Contacto")
+    enviado = request.method == "POST"  # TODO: enviar/guardar solicitud
+    return render_template("contacto.html", title="Contacto", enviado=enviado)
 
 
 @app.route("/privacidad")

@@ -1,17 +1,49 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-    <h1>Cancelería El Alacrán</h1>
-    <p>Ventanas, puertas y canceles de aluminio y vidrio a la medida.</p>
-    <a class="btn" href="{{ url_for('cotizacion') }}">Solicitar cotización</a>
+    <h1>Bienvenido a Cancelería El Alacrán</h1>
+    <p>Fabricamos e instalamos canceles, puertas y ventanas de aluminio y vidrio a la medida en Durango.</p>
+    <a class="btn" href="{{ url_for('cotizacion') }}">Cotizar ahora</a>
 </section>
 
-<section>
-    <h2>¿Por qué elegirnos?</h2>
-    <ul>
-        <li>Fabricación a la medida</li>
-        <li>Instalación profesional</li>
-        <li>Atención personalizada</li>
-    </ul>
+<section class="section">
+    <h2>Nuestra historia</h2>
+    <p>Cancelería El Alacrán nació como un taller local dedicado a la fabricación de cancelería en aluminio. Con el tiempo, el trabajo cuidadoso y el trato directo con cada cliente nos han permitido atender proyectos residenciales y comerciales en Durango, siempre con medidas exactas y acabados limpios.</p>
+</section>
+
+<section class="section two-col">
+    <article class="card card-text">
+        <h2>Misión</h2>
+        <p>Diseñar, fabricar e instalar cancelería de aluminio y vidrio a la medida, con materiales de calidad, cumplimiento en los tiempos acordados y precios justos.</p>
+    </article>
+    <article class="card card-text">
+        <h2>Visión</h2>
+        <p>Ser el taller de cancelería de referencia en Durango por la calidad de nuestros acabados, la confianza de nuestros clientes y la mejora continua.</p>
+    </article>
+</section>
+
+<section class="section">
+    <h2>Trabajos destacados</h2>
+    <div class="cards">
+        <article class="card">
+            <div class="card-img"><img src="{{ url_for('static', filename='img/cancel2.jpg') }}" alt="Cancel de baño" loading="lazy"></div>
+            <div class="card-body"><h3>Cancel de baño</h3><p>Cristal templado con herrajes resistentes a la humedad.</p></div>
+        </article>
+        <article class="card">
+            <div class="card-img"><img src="{{ url_for('static', filename='img/puertanegra.jpg') }}" alt="Puerta de aluminio negro" loading="lazy"></div>
+            <div class="card-body"><h3>Puerta de aluminio</h3><p>Perfil en acabado negro, ideal para interiores y exteriores.</p></div>
+        </article>
+        <article class="card">
+            <div class="card-img"><img src="{{ url_for('static', filename='img/ventanalg.jpg') }}" alt="Ventana de aluminio" loading="lazy"></div>
+            <div class="card-body"><h3>Ventana de aluminio</h3><p>Ventanería a la medida con buen sellado y ventilación.</p></div>
+        </article>
+    </div>
+    <p class="center"><a class="btn" href="{{ url_for('servicios') }}">Ver todos los servicios</a></p>
+</section>
+
+<section class="cta">
+    <h2>¿Tienes un proyecto en mente?</h2>
+    <p>Cuéntanos qué necesitas y te preparamos una cotización.</p>
+    <a class="btn btn-light" href="{{ url_for('cotizacion') }}">Solicitar cotización</a>
 </section>
 {% endblock %}

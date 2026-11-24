@@ -1,24 +1,28 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Solicita tu cotización</h1>
-<form method="post" action="{{ url_for('cotizacion') }}" class="form">
-    <label for="nombre">Nombre</label>
-    <input type="text" id="nombre" name="nombre" required>
+<h1>Cotización</h1>
+<p class="lead">Cotizar es sencillo y sin compromiso. Así funciona nuestro proceso:</p>
 
-    <label for="telefono">Teléfono</label>
-    <input type="tel" id="telefono" name="telefono" required>
+<ol class="steps">
+    <li><h2>1. Contáctanos</h2><p>Escríbenos por el formulario o por WhatsApp con el tipo de trabajo que necesitas.</p></li>
+    <li><h2>2. Envía tus medidas y datos</h2><p>Compártenos la información de la lista de abajo, de preferencia con fotos del espacio.</p></li>
+    <li><h2>3. Recibe tu cotización</h2><p>Te enviamos el presupuesto con materiales, acabados y tiempo estimado de entrega.</p></li>
+    <li><h2>4. Fabricación e instalación</h2><p>Al aprobar la cotización fabricamos tu pieza a la medida y la instalamos.</p></li>
+</ol>
 
-    <label for="servicio">Servicio</label>
-    <select id="servicio" name="servicio">
-        <option>Canceles de baño</option>
-        <option>Ventanas</option>
-        <option>Puertas</option>
-        <option>Otro</option>
-    </select>
+<section class="section">
+    <h2>¿Qué debes enviarnos?</h2>
+    <ul class="checklist">
+        <li>Tipo de servicio: cancel, puerta o ventana.</li>
+        <li>Medidas del hueco en centímetros: ancho y alto (mide en tres puntos y envía la menor).</li>
+        <li>Cantidad de piezas.</li>
+        <li>Color de aluminio preferido (blanco, negro u otro) y tipo de vidrio.</li>
+        <li>Tipo de apertura (corrediza, abatible o fija), si ya la conoces.</li>
+        <li>Fotografías del espacio donde se instalará.</li>
+        <li>Colonia o zona de Durango, para coordinar la visita o instalación.</li>
+    </ul>
+    <p class="note">Si no puedes medir, indícalo y coordinamos una visita para tomar medidas.</p>
+</section>
 
-    <label for="detalles">Detalles / medidas aproximadas</label>
-    <textarea id="detalles" name="detalles" rows="5"></textarea>
-
-    <button type="submit" class="btn">Enviar</button>
-</form>
+<p class="center"><a class="btn" href="{{ url_for('contacto') }}">Enviar mi solicitud</a></p>
 {% endblock %}
