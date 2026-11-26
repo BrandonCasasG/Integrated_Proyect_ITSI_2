@@ -1,6 +1,25 @@
-from flask import Flask, render_template, request
+import os
+import pymysql
+from dotenv import load_dotenv
+from flask import Flask, flash, redirect, render_template, request, url_for
+
+# Carga las variables privadas desde el archivo .env
+load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY", "clave_respaldo_dev")
+
+
+def obtener_conexion():
+    """Abre y devuelve una conexión nueva a la base de datos MySQL."""
+    return pymysql.connect(
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME"),
+        charset="utf8mb4",
+        cursorclass=pymysql.cursors.DictCursor,
+    )
 
 
 @app.route("/")
@@ -20,8 +39,55 @@ def cotizacion():
 
 @app.route("/contacto", methods=["GET", "POST"])
 def contacto():
-    enviado = request.method == "POST"  # TODO: enviar/guardar solicitud
-    return render_template("contacto.html", title="Contacto", enviado=enviado)
+    error = None
+
+    if request.method == "POST":
+        nombre = request.form.get("nombre", "").strip()
+        telefono = request.form.get("telefono", "").strip()
+        correo = request.form.get("correo", "").strip()
+        servicio = request.form.get("servicio", "").strip()
+        mensaje = request.form.get("mensaje", "").strip()
+        privacidad = request.form.get("privacidad")
+
+        if not all([nombre, telefono, correo, servicio, mensaje]) or not privacidad:
+            error = "Por favor completa todos los campos y acepta el Aviso de Privacidad."
+        else:
+            conexion = None
+            try:
+                conexion = obtener_conexion()
+                with conexion.cursor() as cursor:
+                    # 1. Verifica si ya existe una solicitud idéntica pendiente
+                    sql_verificar = """
+                        SELECT id FROM cotizaciones
+                        WHERE (correo = %s OR telefono = %s)
+                          AND servicio = %s
+                          AND mensaje = %s
+                          AND estado = 'Pendiente'
+                        LIMIT 1
+                    """
+                    cursor.execute(sql_verificar, (correo, telefono, servicio, mensaje))
+                    duplicado = cursor.fetchone()
+
+                    if duplicado:
+                        error = "Ya recibimos una solicitud idéntica tuya y está pendiente de atención. Pronto te contactaremos."
+                    else:
+                        # 2. Guarda la nueva solicitud si no es duplicada
+                        sql_insertar = """
+                            INSERT INTO cotizaciones (nombre, telefono, correo, servicio, mensaje)
+                            VALUES (%s, %s, %s, %s, %s)
+                        """
+                        cursor.execute(sql_insertar, (nombre, telefono, correo, servicio, mensaje))
+                        conexion.commit()
+                        flash(nombre, "enviado_ok")
+                        return redirect(url_for("contacto"))
+            except pymysql.MySQLError as e:
+                print(f"Error de base de datos: {e}")
+                error = "No se pudo registrar tu solicitud en este momento. Intenta de nuevo."
+            finally:
+                if conexion:
+                    conexion.close()
+
+    return render_template("contacto.html", title="Contacto", error=error)
 
 
 @app.route("/privacidad")

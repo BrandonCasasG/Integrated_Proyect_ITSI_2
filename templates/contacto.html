@@ -3,8 +3,78 @@
 <h1>Contacto</h1>
 <p class="lead">Déjanos tus datos y un mensaje para iniciar el proceso.</p>
 
-{% if enviado %}
-<p class="note">Formulario enviado correctamente, te contactaremos pronto.</p>
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+  {% for categoria, nombre_cliente in mensajes %}
+    {% if categoria == 'enviado_ok' %}
+    <div id="modal-exito" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-caja">
+            <div class="modal-icono">✓</div>
+            <h2 id="modal-titulo">¡Solicitud enviada!</h2>
+            <p>Gracias, <strong>{{ nombre_cliente }}</strong>. Recibimos los datos de tu proyecto y te contactaremos pronto.</p>
+            <button type="button" class="btn" onclick="cerrarModalExito()">Entendido</button>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 9999;
+        }
+        .modal-caja {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 2rem 1.75rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        .modal-icono {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 1.75rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-caja h2 {
+            margin: 0 0 0.5rem;
+        }
+        .modal-caja p {
+            margin: 0 0 1.5rem;
+            color: #475569;
+        }
+    </style>
+
+    <script>
+        function cerrarModalExito() {
+            const modal = document.getElementById("modal-exito");
+            if (modal) modal.remove();
+        }
+        document.getElementById("modal-exito")?.addEventListener("click", function (e) {
+            if (e.target === this) cerrarModalExito();
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") cerrarModalExito();
+        });
+    </script>
+    {% endif %}
+  {% endfor %}
+{% endwith %}
+
+{% if error %}
+<p class="note" style="border-color: #b91c1c; color: #b91c1c;">{{ error }}</p>
 {% endif %}
 
 <form method="post" action="{{ url_for('contacto') }}" class="form">
@@ -36,4 +106,14 @@
 
     <button type="submit" class="btn">Enviar</button>
 </form>
-{% endblock %} 
+
+<script>
+    document.querySelector(".form")?.addEventListener("submit", function () {
+        const boton = this.querySelector("button[type='submit']");
+        if (boton) {
+            boton.disabled = true;
+            boton.textContent = "Enviando...";
+        }
+    });
+</script>
+{% endblock %}
