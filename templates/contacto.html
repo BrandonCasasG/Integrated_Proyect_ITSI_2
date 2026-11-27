@@ -14,49 +14,6 @@
             <button type="button" class="btn" onclick="cerrarModalExito()">Entendido</button>
         </div>
     </div>
-
-    <style>
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            z-index: 9999;
-        }
-        .modal-caja {
-            background: #ffffff;
-            border-radius: 12px;
-            max-width: 420px;
-            width: 100%;
-            padding: 2rem 1.75rem;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-        }
-        .modal-icono {
-            width: 56px;
-            height: 56px;
-            margin: 0 auto 1rem;
-            border-radius: 50%;
-            background: #dcfce7;
-            color: #15803d;
-            font-size: 1.75rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .modal-caja h2 {
-            margin: 0 0 0.5rem;
-        }
-        .modal-caja p {
-            margin: 0 0 1.5rem;
-            color: #475569;
-        }
-    </style>
-
     <script>
         function cerrarModalExito() {
             const modal = document.getElementById("modal-exito");
@@ -74,7 +31,7 @@
 {% endwith %}
 
 {% if error %}
-<p class="note" style="border-color: #b91c1c; color: #b91c1c;">{{ error }}</p>
+<p class="note note-error">{{ error }}</p>
 {% endif %}
 
 <form method="post" action="{{ url_for('contacto') }}" class="form">
