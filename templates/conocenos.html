@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="page-hero" style="--portada: url('{{ url_for('static', filename='img/portada.jpg') }}');">
+    <div class="page-hero-inner">
+        <span class="eyebrow"><i class="bi bi-people" aria-hidden="true"></i> Sobre nosotros</span>
+        <h1>Conócenos</h1>
+        <p class="lead">Más de 30 años fabricando cancelería de aluminio y vidrio a la medida en Durango.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="section about-story" aria-labelledby="historia-titulo">
+    <div class="about-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+    <div>
+        <h2 id="historia-titulo">Nuestra historia</h2>
+        <p>Cancelería El Alacrán es un taller manejado por Isidro Casas. Taller familiar que lleva más de 30 años operando, siempre buscando la satisfacción del cliente y un trabajo de excelencia.</p>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="mision-vision-titulo">
+    <h2 id="mision-vision-titulo" class="section-title">Misión y visión</h2>
+    <div class="about-grid">
+        <article class="card about-card">
+            <div class="about-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></div>
+            <h3>Misión</h3>
+            <p>Diseñar, fabricar e instalar cancelería de aluminio y vidrio a la medida, con materiales de calidad, cumplimiento en los tiempos acordados y precios justos.</p>
+        </article>
+        <article class="card about-card">
+            <div class="about-icon"><i class="bi bi-eye" aria-hidden="true"></i></div>
+            <h3>Visión</h3>
+            <p>Mantener un taller sólido y honesto en Durango, donde cada puerta, ventana o cancel que fabricamos respalde nuestro nombre por su funcionalidad, durabilidad y cumplimiento en los tiempos acordados.</p>
+        </article>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>¿Listo para empezar tu proyecto?</h2>
+    <p>Te explicamos paso a paso cómo solicitar tu cotización a domicilio.</p>
+    <a class="btn btn-light" href="{{ url_for('cotizacion') }}">Cómo cotizar</a>
+</section>
+{% endblock %}

@@ -3,40 +3,37 @@
 <h1>Servicios</h1>
 <p class="lead">Trabajos en aluminio y vidrio, fabricados e instalados a la medida en Durango.</p>
 
+{# (id del ancla, nombre, descripción, [(imagen, título)]) — los id coinciden con el dropdown de Catálogo en base.html #}
 {% set categorias = [
-    ('Ventanas', 'Ventanería en aluminio con vidrio claro, tintex o reflectivo; corrediza, fija o combinada.', [
+    ('ventanas', 'Ventanas', 'Ventanería en aluminio con vidrio claro, tintex o reflectivo; corrediza, fija o combinada.', [
         ('ventanaind.jpg', 'Ventana corrediza'),
         ('ventanainv2.jpg', 'Ventana con vidrio fijo'),
         ('ventanalg.jpg', 'Ventana de gran formato'),
         ('ventanas1.jpg', 'Ventanería residencial'),
         ('ventanas2.jpg', 'Ventanería comercial')]),
-    ('Puertas', 'Puertas de aluminio y vidrio con perfil reforzado para interiores y exteriores.', [
+    ('puertas', 'Puertas', 'Puertas de aluminio y vidrio con perfil reforzado para interiores y exteriores.', [
         ('puertablanca.jpg', 'Puerta blanca'),
         ('puertachica.jpg', 'Puerta compacta'),
         ('puertanegra.jpg', 'Puerta negra')]),
-    ('Canceles de baño', 'Canceles de cristal templado con herrajes resistentes a la humedad.', [
+    ('canceles', 'Canceles de baño', 'Canceles de cristal templado con herrajes resistentes a la humedad.', [
         ('cancel1.jpg', 'Cancel corredizo'),
         ('cancel2.jpg', 'Cancel fijo'),
         ('cancel3.jpg', 'Cancel de regadera')]),
-    ('Barandales', 'Barandales de aluminio y cristal para escaleras, terrazas y balcones.', [
-        (none, 'Barandal de aluminio y cristal')]),
-    ('Fachadas', 'Fachadas y muros cortina de aluminio y vidrio para locales y edificios.', [
-        (none, 'Fachada de aluminio y vidrio')])
+    ('barandales', 'Barandales', 'Barandales de aluminio y cristal para escaleras, terrazas y balcones.', [
+        ('barandal.jpg', 'Barandal de aluminio y cristal')]),
+    ('fachadas', 'Fachadas', 'Fachadas y muros cortina de aluminio y vidrio para locales y edificios.', [
+        ('fachada.jpg', 'Fachada de aluminio y vidrio')])
 ] %}
 
-{% for nombre, descripcion, trabajos in categorias %}
-<section class="section">
-    <h2>{{ nombre }}</h2>
+{% for ancla, nombre, descripcion, trabajos in categorias %}
+<section class="section catalogo-seccion" id="{{ ancla }}" aria-labelledby="{{ ancla }}-titulo">
+    <h2 id="{{ ancla }}-titulo">{{ nombre }}</h2>
     <p>{{ descripcion }}</p>
     <div class="cards">
         {% for img, titulo in trabajos %}
         <article class="card">
             <div class="card-img">
-                {% if img %}
                 <img src="{{ url_for('static', filename='img/' ~ img) }}" alt="{{ titulo }}" loading="lazy">
-                {% else %}
-                <div class="img-placeholder">Espacio para imagen</div>
-                {% endif %}
             </div>
             <div class="card-body"><h3>{{ titulo }}</h3></div>
         </article>

@@ -1,7 +1,16 @@
 {% extends "base.html" %}
+
+{% block hero %}
+<section class="page-hero" style="--portada: url('{{ url_for('static', filename='img/portada.jpg') }}');">
+    <div class="page-hero-inner">
+        <span class="eyebrow"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Cómo cotizar</span>
+        <h1>Cotización</h1>
+        <p class="lead">El proceso de cotización es el siguiente:</p>
+    </div>
+</section>
+{% endblock %}
+
 {% block content %}
-<h1>Cotización</h1>
-<p class="lead">El proceso de cotización es el siguiente:</p>
 
 <ol class="steps">
     <li><h2>1. Contáctanos</h2><p>Escríbenos por el formulario o por WhatsApp con el tipo de trabajo que necesitas.</p></li>

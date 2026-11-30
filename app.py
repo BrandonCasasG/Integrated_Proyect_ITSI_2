@@ -27,6 +27,11 @@ def inicio():
     return render_template("inicio.html", title="Inicio")
 
 
+@app.route("/conocenos")
+def conocenos():
+    return render_template("conocenos.html", title="Conócenos")
+
+
 @app.route("/servicios")
 def servicios():
     return render_template("servicios.html", title="Servicios")

@@ -1,28 +1,60 @@
 {% extends "base.html" %}
+
+{% block hero %}
+<section class="hero-portada" style="--portada: url('{{ url_for('static', filename='img/portada.jpg') }}');" aria-labelledby="hero-titulo">
+    <div class="hero-portada-inner">
+        <div class="hero-portada-content">
+            <h1 id="hero-titulo">Cancelería El Alacrán</h1>
+            <p class="hero-subtitulo">Aluminio y vidrio templado a la medida en Durango</p>
+            <p class="hero-descripcion">Más de 30 años fabricando e instalando ventanas, puertas, canceles de baño, barandales y fachadas con acabados limpios y duraderos.</p>
+            <a class="btn btn-hero" href="{{ url_for('cotizacion') }}">Solicitar Cotización</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
 {% block content %}
-<section class="hero">
-    <h1>Cancelería El Alacrán</h1>
-    <p> Taller de cancelería duranguense.
-        Fabricación de ventanas, canceles para baño, puertas e instalaciones a la medida y con tus requerimientos.
-        Calidad, confianza y estilo.
-    </p>
-    <a class="btn" href="{{ url_for('cotizacion') }}">Cotizar ahora</a>
-</section>
+{% set trabajos = [
+    ('fachada.jpg', 'Fachada de aluminio y vidrio'),
+    ('barandal.jpg', 'Barandal de aluminio y cristal'),
+    ('puertanegra.jpg', 'Puerta de aluminio negra'),
+    ('cancel1.jpg', 'Cancel de baño corredizo'),
+    ('cancel3.jpg', 'Cancel de regadera'),
+    ('ventanainv2.jpg', 'Ventana con vidrio fijo'),
+    ('ventanas2.jpg', 'Ventanería comercial')
+] %}
 
-<section class="section">
-    <h2>Nuestra historia</h2>
-    <p>Cancelería El Alacrán es un taller manejado por Isidro Casas. Taller familiar que lleva más de 30 años operando, siempre buscando la satisfacción del cliente y un trabajo de excelencia.</p>
-</section>
+<section class="section trabajos" aria-labelledby="trabajos-titulo">
+    <div class="trabajos-header">
+        <h2 id="trabajos-titulo">Nuestros Trabajos</h2>
+        <a class="trabajos-link" href="{{ url_for('servicios') }}">Ver catálogo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
 
-<section class="section two-col">
-    <article class="card card-text">
-        <h2>Misión</h2>
-        <p>Diseñar, fabricar e instalar cancelería de aluminio y vidrio a la medida, con materiales de calidad, cumplimiento en los tiempos acordados y precios justos.</p>
-    </article>
-    <article class="card card-text">
-        <h2>Visión</h2>
-        <p>Mantener un taller sólido y honesto en Durango, donde cada puerta, ventana o cancel que fabricamos respalde nuestro nombre por su funcionalidad, durabilidad y cumplimiento en los tiempos acordados..</p>
-    </article>
+    <div class="carrusel" data-carrusel data-intervalo="5000" role="region" aria-roledescription="carrusel" aria-label="Galería de trabajos realizados">
+        <div class="carrusel-viewport">
+            <ul class="carrusel-track" aria-live="off">
+                {% for img, titulo in trabajos %}
+                <li class="carrusel-slide" role="group" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ trabajos|length }}: {{ titulo }}">
+                    <img src="{{ url_for('static', filename='img/' ~ img) }}" alt="{{ titulo }}"{% if not loop.first %} loading="lazy"{% endif %} draggable="false">
+                    <p class="carrusel-caption">{{ titulo }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <button type="button" class="carrusel-btn carrusel-prev" aria-label="Trabajo anterior">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="carrusel-btn carrusel-next" aria-label="Trabajo siguiente">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+
+        <div class="carrusel-dots" role="group" aria-label="Elegir trabajo">
+            {% for img, titulo in trabajos %}
+            <button type="button" class="carrusel-dot" aria-label="Ver {{ titulo }}"></button>
+            {% endfor %}
+        </div>
+    </div>
 </section>
 
 <section class="cta">
@@ -30,4 +62,8 @@
     <p>Cuéntanos qué necesitas y te preparamos una cotización.</p>
     <a class="btn btn-light" href="{{ url_for('cotizacion') }}">Solicitar cotización</a>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/carrusel.js') }}"></script>
 {% endblock %}
