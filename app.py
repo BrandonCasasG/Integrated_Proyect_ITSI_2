@@ -1,13 +1,22 @@
 import os
+import secrets
+from pathlib import Path
+
 import pymysql
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, url_for
 
-# Carga las variables privadas desde el archivo .env
-load_dotenv()
+# Carga las variables privadas desde el .env ubicado junto a este archivo.
+# Se usa ruta absoluta para que funcione igual en local y en el WSGI de PythonAnywhere.
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "clave_respaldo_dev")
+
+# La clave secreta debe venir del .env. Si falta, se genera una aleatoria
+# (nunca una clave fija en el código); los mensajes flash se pierden al reiniciar.
+app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
+if not os.getenv("SECRET_KEY"):
+    app.logger.warning("SECRET_KEY no está definida en .env; se usa una clave temporal.")
 
 
 def obtener_conexion():

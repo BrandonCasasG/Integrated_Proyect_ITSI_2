@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Cancelería El Alacrán: archivos locales y temporales
+*.pyc
+optimizar_img.py
+respaldo_img/
