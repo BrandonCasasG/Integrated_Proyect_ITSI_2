@@ -95,9 +95,9 @@ def contacto():
                     sql_verificar = """
                         SELECT id FROM cotizaciones
                         WHERE (correo = %s OR telefono = %s)
-                          AND servicio = %s
-                          AND mensaje = %s
-                          AND estado = 'Pendiente'
+                            AND servicio = %s
+                            AND mensaje = %s
+                            AND estado = 'Pendiente'
                         LIMIT 1
                     """
                     cursor.execute(sql_verificar, (correo, telefono, servicio, mensaje))
@@ -116,7 +116,7 @@ def contacto():
                         flash(nombre, "enviado_ok")
                         return redirect(url_for("contacto"))
             except pymysql.MySQLError as e:
-                print(f"Error de base de datos: {e}")
+                app.logger.error(f"Error de base de datos: {e}")
                 error = "No se pudo registrar tu solicitud en este momento. Intenta de nuevo."
             finally:
                 if conexion:

@@ -84,7 +84,7 @@
 
     <label class="check">
         <input type="checkbox" name="privacidad" {% if datos and datos.get('privacidad') %}checked{% endif %} required>
-        <span>He leído y acepto el <a href="{{ url_for('privacidad') }}" target="_blank">Aviso de Privacidad</a>.</span>
+        <span>He leído y acepto el <a href="{{ url_for('privacidad') }}" target="_blank" rel="noopener">Aviso de Privacidad</a>.</span>
     </label>
 
     <button type="submit" class="btn">Enviar</button>

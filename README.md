@@ -8,14 +8,14 @@ El sitio presenta la identidad del taller, catálogo fotográfico organizado por
 
 ## Sitio en producción
 
-- **URL de producción:**`https://canceleriaelalacran.pythonanywhere.com/`
+- **URL de producción:** [https://canceleriaelalacran.pythonanywhere.com/](https://canceleriaelalacran.pythonanywhere.com/)
 
 ---
 
 ## Stack tecnológico
 
 - **Backend:** Python 3, Flask, Jinja2
-- **Base de datos:** MySQL (`PyMySQL`, `cryptography`,`MySQL Workbench`)
+- **Base de datos:** MySQL (`PyMySQL`, `cryptography`; gestión remota vía túnel SSH con MySQL Workbench)
 - **Configuración segura:** Variables de entorno con `python-dotenv`
 - **Frontend:** HTML5 semántico, CSS3 responsivo, JavaScript puro, Bootstrap Icons
 - **Despliegue:** PythonAnywhere (WSGI + MySQL administrado)
@@ -26,7 +26,7 @@ El sitio presenta la identidad del taller, catálogo fotográfico organizado por
 
 1. **Clonar el repositorio y entrar a la carpeta:**
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
+   git clone [https://github.com/BrandonCasasG/Integrated_Proyect_ITSI_2.git](https://github.com/BrandonCasasG/Integrated_Proyect_ITSI_2.git)
    cd Integrated_Proyect_ITSI_2
    ```
 
