@@ -8,14 +8,14 @@ El sitio presenta la identidad del taller, catálogo fotográfico organizado por
 
 ## Sitio en producción
 
-- **URL de producción:** _Pegar aquí la URL de PythonAnywhere (ej. `https://usuario.pythonanywhere.com`)_
+- **URL de producción:**`https://canceleriaelalacran.pythonanywhere.com/`
 
 ---
 
 ## Stack tecnológico
 
 - **Backend:** Python 3, Flask, Jinja2
-- **Base de datos:** MySQL (`PyMySQL`, `cryptography`)
+- **Base de datos:** MySQL (`PyMySQL`, `cryptography`,`MySQL Workbench`)
 - **Configuración segura:** Variables de entorno con `python-dotenv`
 - **Frontend:** HTML5 semántico, CSS3 responsivo, JavaScript puro, Bootstrap Icons
 - **Despliegue:** PythonAnywhere (WSGI + MySQL administrado)
