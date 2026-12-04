@@ -3,26 +3,26 @@
 <h1>Catálogo</h1>
 <p class="lead">Trabajos en aluminio y vidrio, fabricados e instalados a la medida en Durango.</p>
 
-{# (id del ancla, nombre, descripción, [(imagen, título)]) — los id coinciden con el dropdown de Catálogo en base.html #}
+{# (id del ancla, nombre, descripción, [(imagen, título, desc)]) — los id coinciden con el dropdown de Catálogo en base.html #}
 {% set categorias = [
     ('ventanas', 'Ventanas', 'Ventanería en aluminio con vidrio claro, tintex o reflectivo; corrediza, fija o combinada.', [
-        ('ventanaind.jpg', 'Ventana corrediza'),
-        ('ventanainv2.jpg', 'Ventana con vidrio fijo'),
-        ('ventanalg.jpg', 'Ventana de gran formato'),
-        ('ventanas1.jpg', 'Ventanería residencial'),
-        ('ventanas2.jpg', 'Ventanería comercial')]),
+        ('ventanaind.jpg', 'Ventana corrediza', 'Aluminio y vidrio para habitaciones o salas.'),
+        ('ventanainv2.jpg', 'Ventana con cristal fijo', 'Diseño combinado para mayor iluminación.'),
+        ('ventanalg.jpg', 'Ventanal corredizo amplio', 'Ideal para patios, terrazas o áreas abiertas.'),
+        ('ventanas1.jpg', 'Ventana de aluminio blanco', 'Acabado limpio y resistente a la medida.'),
+        ('ventanas2.jpg', 'Ventanal alto con divisiones', 'Aprovecha mejor la luz en espacios amplios.')]),
     ('puertas', 'Puertas', 'Puertas de aluminio y vidrio con perfil reforzado para interiores y exteriores.', [
-        ('puertablanca.jpg', 'Puerta blanca'),
-        ('puertachica.jpg', 'Puerta compacta'),
-        ('puertanegra.jpg', 'Puerta negra')]),
-    ('canceles', 'Canceles de baño', 'Canceles de cristal templado con herrajes resistentes a la humedad.', [
-        ('cancel1.jpg', 'Cancel corredizo'),
-        ('cancel2.jpg', 'Cancel fijo'),
-        ('cancel3.jpg', 'Cancel de regadera')]),
-    ('barandales', 'Barandales', 'Barandales de aluminio y cristal para escaleras, terrazas y balcones.', [
-        ('barandal.jpg', 'Barandal de aluminio y cristal')]),
-    ('fachadas', 'Fachadas', 'Fachadas y muros cortina de aluminio y vidrio para locales y edificios.', [
-        ('fachada.jpg', 'Fachada de aluminio y vidrio')])
+        ('puertablanca.jpg', 'Puerta de aluminio blanca', 'Práctica y resistente para accesos o patios.'),
+        ('puertachica.jpg', 'Puerta de servicio', 'Compacta y funcional para uso diario.'),
+        ('puertanegra.jpg', 'Puerta principal en aluminio negro', 'Acabado elegante y firme para entradas.')]),
+    ('canceles', 'Canceles de baño', 'Canceles de cristal templado y acrílico con herrajes resistentes a la humedad.', [
+        ('cancel1.jpg', 'Cancel de baño en escuadra', 'Aprovecha esquinas con apertura cómoda.'),
+        ('cancel2.jpg', 'Cancel de baño corredizo', 'Práctico, seguro y con privacidad.'),
+        ('cancel3.jpg', 'Cancel de baño moderno', 'Diseño limpio, funcional y fácil de limpiar.')]),
+    ('barandales', 'Barandales', 'Barandales de aluminio, acero y cristal para escaleras, terrazas y balcones.', [
+        ('barandal.jpg', 'Barandal con vidrio templado', 'Seguridad y vista limpia para escaleras o balcones.')]),
+    ('fachadas', 'Fachadas', 'Fachadas y cancelería exterior en aluminio y vidrio para residencias, locales y edificios.', [
+        ('fachada.jpg', 'Cancelería para fachada', 'Fabricación e instalación a la medida.')])
 ] %}
 
 {% for ancla, nombre, descripcion, trabajos in categorias %}
@@ -30,12 +30,15 @@
     <h2 id="{{ ancla }}-titulo">{{ nombre }}</h2>
     <p>{{ descripcion }}</p>
     <div class="cards">
-        {% for img, titulo in trabajos %}
+        {% for img, titulo, desc in trabajos %}
         <article class="card">
             <div class="card-img">
                 <img src="{{ url_for('static', filename='img/' ~ img) }}" alt="{{ titulo }}" loading="lazy">
             </div>
-            <div class="card-body"><h3>{{ titulo }}</h3></div>
+            <div class="card-body">
+                <h3>{{ titulo }}</h3>
+                <p>{{ desc }}</p>
+            </div>
         </article>
         {% endfor %}
     </div>

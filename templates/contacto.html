@@ -1,7 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Contacto</h1>
-<p class="lead">Déjanos tus datos y un mensaje para iniciar el proceso.</p>
+<p class="lead">Déjanos tus datos y un mensaje para iniciar el proceso, o escríbenos por nuestros canales directos.</p>
+
+<section class="contacto-canales" aria-label="Canales de contacto directo">
+    <div class="contacto-canal">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <div>
+            <span class="contacto-canal-label">WhatsApp directo</span>
+            <a href="https://wa.me/526181027731?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n%20en%20Canceler%C3%ADa%20El%20Alacr%C3%A1n." target="_blank" rel="noopener">618 102 7731</a>
+        </div>
+    </div>
+    <div class="contacto-canal">
+        <i class="bi bi-envelope" aria-hidden="true"></i>
+        <div>
+            <span class="contacto-canal-label">Correo electrónico</span>
+            <a href="mailto:canceleriael.alacran71@gmail.com">canceleriael.alacran71@gmail.com</a>
+        </div>
+    </div>
+</section>
 
 {% with mensajes = get_flashed_messages(with_categories=true) %}
   {% for categoria, nombre_cliente in mensajes %}
@@ -34,32 +51,39 @@
 <p class="note note-error">{{ error }}</p>
 {% endif %}
 
+{% set servicio_actual = datos.get('servicio', '') if datos else '' %}
+{% set opciones_servicio = [
+    'Ventana',
+    'Puerta de aluminio',
+    'Cancel de baño',
+    'Barandal',
+    'Fachada',
+    'Otro'
+] %}
+
 <form method="post" action="{{ url_for('contacto') }}" class="form">
     <label for="nombre">Nombre completo</label>
-    <input type="text" id="nombre" name="nombre" required>
+    <input type="text" id="nombre" name="nombre" maxlength="120" value="{{ datos.get('nombre', '') if datos else '' }}" required>
 
     <label for="telefono">Teléfono</label>
-    <input type="tel" id="telefono" name="telefono" required>
+    <input type="tel" id="telefono" name="telefono" maxlength="20" value="{{ datos.get('telefono', '') if datos else '' }}" required>
 
     <label for="correo">Correo electrónico</label>
-    <input type="email" id="correo" name="correo" required>
+    <input type="email" id="correo" name="correo" maxlength="120" value="{{ datos.get('correo', '') if datos else '' }}" required>
 
     <label for="servicio">Tipo de servicio</label>
     <select id="servicio" name="servicio" required>
-        <option value="" disabled selected>Selecciona una opción</option>
-        <option>Ventana</option>
-        <option>Puerta de aluminio</option>
-        <option>Cancel de baño</option>
-        <option>Barandal</option>
-        <option>Fachada</option>
-        <option>Otro</option>
+        <option value="" disabled {% if not servicio_actual %}selected{% endif %}>Selecciona una opción</option>
+        {% for opcion in opciones_servicio %}
+        <option value="{{ opcion }}" {% if servicio_actual == opcion %}selected{% endif %}>{{ opcion }}</option>
+        {% endfor %}
     </select>
 
     <label for="mensaje">Mensaje</label>
-    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Describe tu proyecto e incluye ancho y alto en cm" required></textarea>
+    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Describe tu proyecto e incluye ancho y alto en cm" required>{{ datos.get('mensaje', '') if datos else '' }}</textarea>
 
     <label class="check">
-        <input type="checkbox" name="privacidad" required>
+        <input type="checkbox" name="privacidad" {% if datos and datos.get('privacidad') %}checked{% endif %} required>
         <span>He leído y acepto el <a href="{{ url_for('privacidad') }}" target="_blank">Aviso de Privacidad</a>.</span>
     </label>
 

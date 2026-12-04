@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="error-page" aria-labelledby="error-titulo">
+    <span class="error-code" aria-hidden="true">{{ codigo }}</span>
+    <h1 id="error-titulo">{{ titulo_error }}</h1>
+    <p>{{ mensaje_error }}</p>
+    <a class="btn" href="{{ url_for('inicio') }}">Volver al inicio</a>
+</section>
+{% endblock %}

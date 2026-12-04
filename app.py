@@ -51,11 +51,23 @@ def cotizacion():
     return render_template("cotizacion.html", title="Cotización")
 
 
+SERVICIOS_VALIDOS = (
+    "Ventana",
+    "Puerta de aluminio",
+    "Cancel de baño",
+    "Barandal",
+    "Fachada",
+    "Otro",
+)
+
+
 @app.route("/contacto", methods=["GET", "POST"])
 def contacto():
     error = None
+    datos = None
 
     if request.method == "POST":
+        datos = request.form
         nombre = request.form.get("nombre", "").strip()
         telefono = request.form.get("telefono", "").strip()
         correo = request.form.get("correo", "").strip()
@@ -65,6 +77,15 @@ def contacto():
 
         if not all([nombre, telefono, correo, servicio, mensaje]) or not privacidad:
             error = "Por favor completa todos los campos y acepta el Aviso de Privacidad."
+        elif (
+            len(nombre) > 120
+            or len(correo) > 120
+            or len(telefono) > 20
+            or len(servicio) > 60
+        ):
+            error = "Uno o más campos exceden la longitud máxima permitida."
+        elif servicio not in SERVICIOS_VALIDOS:
+            error = "Por favor selecciona un tipo de servicio válido de la lista."
         else:
             conexion = None
             try:
@@ -101,12 +122,40 @@ def contacto():
                 if conexion:
                     conexion.close()
 
-    return render_template("contacto.html", title="Contacto", error=error)
+    return render_template("contacto.html", title="Contacto", error=error, datos=datos)
 
 
 @app.route("/privacidad")
 def privacidad():
     return render_template("privacidad.html", title="Aviso de privacidad")
+
+
+@app.errorhandler(404)
+def error_404(_error):
+    return (
+        render_template(
+            "error.html",
+            title="Página no encontrada",
+            codigo=404,
+            titulo_error="Página no encontrada",
+            mensaje_error="La dirección que buscas no existe o fue movida.",
+        ),
+        404,
+    )
+
+
+@app.errorhandler(500)
+def error_500(_error):
+    return (
+        render_template(
+            "error.html",
+            title="Error del servidor",
+            codigo=500,
+            titulo_error="Error interno del servidor",
+            mensaje_error="Ocurrió un problema temporal al procesar tu solicitud. Intenta nuevamente en unos momentos.",
+        ),
+        500,
+    )
 
 
 if __name__ == "__main__":

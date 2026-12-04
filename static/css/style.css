@@ -731,6 +731,12 @@ a { color: var(--lavanda); }
     font-size: .9rem;
 }
 .footer-bottom p { margin: 0; }
+.footer-bottom-links {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
 .site-footer .footer-bottom a { text-decoration: none; }
 
 /* Botón flotante de WhatsApp */
@@ -839,6 +845,72 @@ a { color: var(--lavanda); }
 }
 .modal-caja h2 { margin: 0 0 0.5rem; }
 .modal-caja p { margin: 0 0 1.5rem; color: var(--texto-secundario); }
+
+/* Contacto directo */
+.contacto-canales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    max-width: 720px;
+    margin: 1.5rem 0 2rem;
+}
+.contacto-canal {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1rem 1.2rem;
+    background: var(--indigo-noche);
+    border: 1px solid var(--gris-tormenta);
+    border-left: 4px solid var(--lavanda);
+    border-radius: 10px;
+}
+.contacto-canal .bi {
+    font-size: 1.5rem;
+    color: var(--lavanda);
+    flex-shrink: 0;
+}
+.contacto-canal-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+}
+.contacto-canal a {
+    color: var(--blanco-polar);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-word;
+}
+.contacto-canal a:hover,
+.contacto-canal a:focus-visible {
+    color: var(--lavanda);
+    text-decoration: underline;
+}
+
+/* Página de error (404 / 500) */
+.error-page {
+    max-width: 560px;
+    margin: 3rem auto;
+    padding: 2.5rem 1.8rem;
+    text-align: center;
+    background: var(--indigo-noche);
+    border: 1px solid var(--gris-tormenta);
+    border-top: 4px solid var(--lavanda);
+    border-radius: 12px;
+}
+.error-code {
+    display: inline-block;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--lavanda);
+    margin-bottom: .6rem;
+}
+.error-page h1 { margin: 0 0 .8rem; }
+.error-page p { margin: 0 0 1.6rem; color: var(--texto-secundario); }
 
 /* Responsive (móvil) */
 @media (max-width: 640px) {

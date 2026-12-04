@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cancelería El Alacrán en Durango, Dgo. Fabricación e instalación a la medida de ventanas, puertas, canceles de baño, barandales y fachadas en aluminio y vidrio templado.">
     <title>{% block title %}{{ title }}{% endblock %} | Cancelería El Alacrán</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,24 +126,24 @@
 
                 <h2 class="footer-title">Redes sociales</h2>
                 <ul class="footer-social">
-                    <li><a href="#" title="Próximamente" aria-label="Facebook (próximamente)"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
-                    <li><a href="#" title="Próximamente" aria-label="Instagram (próximamente)"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
-                    <li><a href="#" title="Próximamente" aria-label="TikTok (próximamente)"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" title="Próximamente" aria-label="Facebook (próximamente)"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" title="Próximamente" aria-label="Instagram (próximamente)"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" title="Próximamente" aria-label="TikTok (próximamente)"><i class="bi bi-tiktok" aria-hidden="true"></i></a></li>
                 </ul>
             </section>
         </div>
 
         <div class="footer-bottom">
-    <p>&copy;2026 Cancelería El Alacrán</p>
-            <div class="footer-bottom-links" style="display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;">
-            <a href="{{ url_for('static', filename='docs/manual_usuario.pdf') }}" target="_blank" rel="noopener">
-                <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Manual de usuario
-            </a>
-            <a href="{{ url_for('privacidad') }}">
-            <i class="bi bi-shield-lock" aria-hidden="true"></i> Aviso de privacidad
-            </a>
+            <p>&copy;2026 Cancelería El Alacrán</p>
+            <div class="footer-bottom-links">
+                <a href="{{ url_for('static', filename='docs/manual_usuario.pdf') }}" target="_blank" rel="noopener">
+                    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Manual de usuario
+                </a>
+                <a href="{{ url_for('privacidad') }}">
+                    <i class="bi bi-shield-lock" aria-hidden="true"></i> Aviso de privacidad
+                </a>
             </div>
-            </div>
+        </div>
     </footer>
 
     <!-- Botón flotante de WhatsApp -->
