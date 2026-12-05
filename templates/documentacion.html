@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="docs-section" aria-labelledby="docs-heading">
+    <header class="docs-header">
+        <p class="docs-eyebrow">Cancelería El Alacrán · Documentación</p>
+        <h1 id="docs-heading">Documentación del sitio</h1>
+        <p class="docs-intro">
+            Consulta o descarga los manuales oficiales del sitio web y sistema de cotizaciones.
+        </p>
+    </header>
+
+    <div class="docs-grid">
+        <article class="docs-card">
+            <div class="docs-icon" aria-hidden="true">
+                <i class="bi bi-book"></i>
+            </div>
+            <h2>Manual de usuario</h2>
+            <p>
+                Guía práctica de navegación por el catálogo, consulta de servicios y envío de solicitudes de cotización desde computadora o móvil.
+            </p>
+            <div class="docs-actions">
+                <a class="docs-btn docs-btn-primary"
+                   href="{{ url_for('static', filename='docs/manual_usuario.pdf') }}"
+                   target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Ver PDF
+                </a>
+                <a class="docs-btn docs-btn-secondary"
+                   href="{{ url_for('static', filename='docs/manual_usuario.pdf') }}"
+                   download>
+                    <i class="bi bi-download" aria-hidden="true"></i> Descargar
+                </a>
+            </div>
+        </article>
+
+        <article class="docs-card">
+            <div class="docs-icon" aria-hidden="true">
+                <i class="bi bi-code-square"></i>
+            </div>
+            <h2>Manual técnico</h2>
+            <p>
+                Documentación de arquitectura Flask–MySQL, esquema de base de datos, validaciones de seguridad, despliegue en PythonAnywhere y mantenimiento.
+            </p>
+            <div class="docs-actions">
+                <a class="docs-btn docs-btn-primary"
+                   href="{{ url_for('static', filename='docs/manual_tecnico.pdf') }}"
+                   target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Ver PDF
+                </a>
+                <a class="docs-btn docs-btn-secondary"
+                   href="{{ url_for('static', filename='docs/manual_tecnico.pdf') }}"
+                   download>
+                    <i class="bi bi-download" aria-hidden="true"></i> Descargar
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

@@ -129,6 +129,9 @@ def contacto():
 def privacidad():
     return render_template("privacidad.html", title="Aviso de privacidad")
 
+@app.route("/documentacion")
+def documentacion():
+    return render_template("documentacion.html", title="Documentación del sitio")
 
 @app.errorhandler(404)
 def error_404(_error):
